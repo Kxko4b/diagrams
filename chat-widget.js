@@ -130,7 +130,7 @@
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) {
         const error = payload?.error === "chat_not_configured"
-          ? "The assistant is not online yet. Please try again later."
+          ? "Kxko’s chat service is not configured yet. Please try again later."
           : payload?.error === "rate_limited"
             ? "A lot of messages have been sent recently. Please wait a moment and try again."
             : "I couldn't get a reply just now. Please try again in a little while.";

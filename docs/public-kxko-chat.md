@@ -5,7 +5,7 @@ The chat widget is loaded by the public website at https://kxko4b.github.io/diag
 ## Privacy model
 
 - The visitor transcript exists only in JavaScript memory in that browser tab.
-- No localStorage, sessionStorage, cookies, Supabase tables, or Kxko agent memory are used.
+- No transcript is written to localStorage, sessionStorage, cookies, Supabase tables, or Kxko agent memory.
 - Refreshing or closing the tab clears the transcript.
 - The browser sends the current conversation context to the public Supabase Edge Function.
 - The Edge Function fetches only `kxko_info.md` from this repository.

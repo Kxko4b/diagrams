@@ -27,7 +27,7 @@
       <button class="kxko-chat-icon-btn" type="button" data-new-chat aria-label="Start a new chat" title="New chat">↻</button>
       <button class="kxko-chat-icon-btn" type="button" data-close-chat aria-label="Close chat">×</button>
     </header>
-    <div class="kxko-chat-notice">Private tab session · This website does not save chat transcripts. Messages are sent to Google Gemini to generate replies. Please don't share sensitive information.</div>
+    <div class="kxko-chat-notice">Private tab session · This website does not save chat transcripts. Replies use Kxko’s configured AI provider fallback. The provider handling a request processes its content. Please don’t share sensitive information.</div>
     <div class="kxko-chat-messages" role="log" aria-live="polite" aria-relevant="additions text"></div>
     <div class="kxko-chat-compose">
       <form>

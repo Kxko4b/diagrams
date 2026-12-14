@@ -27,7 +27,7 @@
       <button class="kxko-chat-icon-btn" type="button" data-new-chat aria-label="Start a new chat" title="New chat">↻</button>
       <button class="kxko-chat-icon-btn" type="button" data-close-chat aria-label="Close chat">×</button>
     </header>
-    <div class="kxko-chat-notice">Private tab session · This website does not save chat transcripts. Messages are sent to an AI provider to generate replies. Please don't share sensitive information.</div>
+    <div class="kxko-chat-notice">Private tab session · This website does not save chat transcripts. Messages are sent to Google Gemini to generate replies. Please don't share sensitive information.</div>
     <div class="kxko-chat-messages" role="log" aria-live="polite" aria-relevant="additions text"></div>
     <div class="kxko-chat-compose">
       <form>
@@ -78,6 +78,7 @@
     pending = value;
     sendButton.disabled = value;
     input.disabled = value;
+    newButton.disabled = value;
     if (value) {
       typingNode = addMessage("typing", "Kxko is thinking…");
       typingNode.className = "kxko-chat-typing";
@@ -122,7 +123,7 @@
       const response = await fetch(CHAT_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", "apikey": SUPABASE_PUBLIC_KEY },
-        body: JSON.stringify({ messages: history.slice(-MAX_HISTORY_MESSAGES) }),
+        body: JSON.stringify({ messages: (() => { const recent = history.slice(-MAX_HISTORY_MESSAGES); if (recent[0]?.role === 'assistant') recent.shift(); return recent; })() }),
         cache: "no-store",
         credentials: "omit"
       });

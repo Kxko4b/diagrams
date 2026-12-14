@@ -1,0 +1,2 @@
+[functions.public-kxko-chat]
+verify_jwt = false

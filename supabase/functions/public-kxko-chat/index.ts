@@ -135,7 +135,9 @@ Deno.serve(async (req: Request) => {
       return reply(429, {
         error: "provider_rate_limited",
         detail: typeof gateway?.detail === "string" ? gateway.detail.slice(0, 240) : null,
-        retry_after: gatewayResponse.headers.get("retry-after"),
+        retry_after: typeof gateway?.retry_after === "string" ? gateway.retry_after : null,
+        quota_remaining: Number.isFinite(gateway?.free_quota?.remaining) ? gateway.free_quota.remaining : null,
+        quota_limit: Number.isFinite(gateway?.free_quota?.limit) ? gateway.free_quota.limit : null,
       });
     }
     if (!gatewayResponse.ok || typeof gateway?.text !== "string") {

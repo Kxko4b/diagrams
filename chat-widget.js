@@ -133,7 +133,9 @@
           ? "Kxko’s chat service is not configured yet. Please try again later."
           : payload?.error === "rate_limited"
             ? "A lot of messages have been sent recently. Please wait a moment and try again."
-            : "I couldn't get a reply just now. Please try again in a little while.";
+            : payload?.error === "provider_rate_limited"
+              ? "The AI provider is currently rate-limiting requests. This isn't caused by your message. Please try again later."
+              : "I couldn't get a reply just now. Please try again in a little while.";
         throw new Error(error);
       }
       const reply = typeof payload.reply === "string" ? payload.reply.trim() : "";

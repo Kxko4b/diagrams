@@ -134,7 +134,9 @@
           : payload?.error === "rate_limited"
             ? "A lot of messages have been sent recently. Please wait a moment and try again."
             : payload?.error === "provider_rate_limited"
-              ? "The AI provider is currently rate-limiting requests. This isn't caused by your message. Please try again later."
+              ? (payload?.quota_remaining === 0
+                  ? "Kxko has temporarily reached the AI provider's free daily request limit. The limit resets at 00:00 UTC. Please try again after it resets."
+                  : "The AI provider is temporarily rate-limiting requests. This isn't caused by your message. Please try again later.")
               : "I couldn't get a reply just now. Please try again in a little while.";
         throw new Error(error);
       }

@@ -131,6 +131,13 @@ Deno.serve(async (req: Request) => {
       signal: AbortSignal.timeout(GATEWAY_TIMEOUT_MS),
     });
     const gateway = await gatewayResponse.json().catch(() => ({}));
+    if (gatewayResponse.status === 429) {
+      return reply(429, {
+        error: "provider_rate_limited",
+        detail: typeof gateway?.detail === "string" ? gateway.detail.slice(0, 240) : null,
+        retry_after: gatewayResponse.headers.get("retry-after"),
+      });
+    }
     if (!gatewayResponse.ok || typeof gateway?.text !== "string") {
       return reply(502, { error: "provider_unavailable" });
     }

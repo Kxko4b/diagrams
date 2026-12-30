@@ -31,10 +31,10 @@
     <div class="kxko-chat-messages" role="log" aria-live="polite" aria-relevant="additions text"></div>
     <div class="kxko-chat-compose">
       <form>
-        <textarea rows="1" maxlength="${MAX_MESSAGE_LENGTH}" aria-label="Your message" placeholder="Ask about diagrams, prices, or anything else…" required></textarea>
+        <textarea rows="1" maxlength="${MAX_MESSAGE_LENGTH}" aria-label="Your message" placeholder="Ask about diagrams, requests, prices, or website help…" required></textarea>
         <button class="kxko-chat-send" type="submit">Send</button>
       </form>
-      <p class="kxko-chat-foot">Enter to send · Shift + Enter for a new line · New chat clears this tab</p>
+      <p class="kxko-chat-foot">Website questions · English or German · Enter to send · Shift + Enter for a new line</p>
     </div>`;
   document.body.append(launcher, panel);
 
@@ -56,7 +56,7 @@
     return node;
   }
   function welcome() {
-    addMessage("assistant", "Hello! I'm Kxko, the website assistant. Ask me about custom leverframe diagrams, historical recreations, prices, or how to place a request.");
+    addMessage("assistant", "Hello! I'm Kxko, the website assistant. I can help in English or German with diagram services, prices, examples, and exactly how to submit or check a request.");
   }
   function openChat() {
     panel.classList.add("is-open");
@@ -123,7 +123,7 @@
       const response = await fetch(CHAT_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", "apikey": SUPABASE_PUBLIC_KEY },
-        body: JSON.stringify({ messages: (() => { const recent = history.slice(-MAX_HISTORY_MESSAGES); if (recent[0]?.role === 'assistant') recent.shift(); return recent; })() }),
+        body: JSON.stringify({ messages: (() => { const recent = history.slice(-MAX_HISTORY_MESSAGES); if (recent[0]?.role === "assistant") recent.shift(); return recent; })() }),
         cache: "no-store",
         credentials: "omit"
       });

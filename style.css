@@ -13,9 +13,9 @@
   --moss: oklch(0.46 0.07 155);
   --radius: 0.25rem;
 
-  --display: "Oswald", sans-serif;
-  --body: "IBM Plex Sans", sans-serif;
-  --mono: "IBM Plex Mono", monospace;
+  --display: Arial, sans-serif;
+  --body: Arial, sans-serif;
+  --mono: Arial, sans-serif;
 }
 
 body.theme-dark {
